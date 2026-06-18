@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>배현우 | Portfolio</title>
+
+<style>
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: #0f0f14;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* background glow */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background:
+        radial-gradient(circle at 20% 30%, #6c63ff33, transparent 40%),
+        radial-gradient(circle at 70% 60%, #ff6bd633, transparent 40%),
+        radial-gradient(circle at 50% 80%, #00ffd533, transparent 40%);
+    animation: bg 25s linear infinite;
+    z-index: -1;
+}
+
+@keyframes bg {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    background: linear-gradient(90deg,#fff,#b0b0ff,#ffb3d9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero .sub {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+section {
+    padding: 90px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 15px;
+}
+
+/* =========================================================
+   EMOJI + BED
+========================================================= */
+
+.sleep-zone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 40px;
+    position: relative;
+}
+
+.emoji {
+    font-size: 3rem;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s;
+}
+
+.emoji:hover {
+    transform: scale(1.2);
+}
+
+.bed {
+    font-size: 4rem;
+}
+
+.fly {
+    position: fixed;
+    font-size: 3rem;
+    z-index: 9999;
+    pointer-events: none;
+    transition: all 1s ease;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    text-align: center;
+    padding: 50px;
+    opacity: 0.6;
+}
+
+/* scroll */
+.hidden {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>배현우</h1>
+    <div class="sub">zzzzzz</div>
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2 class="title">About Me</h2>
+
+<div class="grid">
+
+<div class="card hidden">
+<h3>취미</h3>
+<p>낮잠자기</p>
+</div>
+
+<div class="card hidden">
+<h3>성격</h3>
+<p>졸림</p>
+</div>
+
+<div class="card hidden">
+<h3>관심</h3>
+<p>자기</p>
+</div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section>
+<h2 class="title">Education</h2>
+
+<div class="grid">
+
+<div class="card hidden">
+<h3>초등학교</h3>
+<p>오륜초등학교</p>
+</div>
+
+<div class="card hidden">
+<h3>중학교</h3>
+<p>보성중학교</p>
+</div>
+
+<div class="card hidden">
+<h3>고등학교</h3>
+<p>한영외국어고등학교</p>
+</div>
+
+</div>
+</section>
+
+<!-- SLEEP WORLD -->
+<section>
+<h2 class="title">Sleep World</h2>
+
+<div class="grid">
+<div class="card hidden">🛏️ 침대</div>
+<div class="card hidden">🌙 밤</div>
+<div class="card hidden">😴 졸림</div>
+</div>
+
+<div class="sleep-zone">
+
+<div class="emoji" id="e1">😴</div>
+<div class="emoji" id="e2">😴</div>
+<div class="emoji" id="e3">😴</div>
+
+<div class="bed" id="bed">🛏️</div>
+
+</div>
+
+</section>
+
+<!-- GOAL -->
+<section>
+<h2 class="title">Goal</h2>
+
+<div class="card hidden">
+하버드 수석 입학
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+Made with AI & Imagination
+</footer>
+
+<script>
+
+/* scroll animation */
+const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el=>obs.observe(el));
+
+/* emoji → bed animation */
+function setup(id){
+
+    const el = document.getElementById(id);
+
+    el.addEventListener("click", () => {
+
+        const rect = el.getBoundingClientRect();
+
+        const clone = el.cloneNode(true);
+        clone.classList.add("fly");
+
+        document.body.appendChild(clone);
+
+        clone.style.left = rect.left + "px";
+        clone.style.top = rect.top + "px";
+
+        const bed = document.getElementById("bed");
+        const bedRect = bed.getBoundingClientRect();
+
+        requestAnimationFrame(() => {
+            clone.style.left = bedRect.left + "px";
+            clone.style.top = bedRect.top + "px";
+            clone.style.transform = "scale(1.6)";
+        });
+
+        setTimeout(() => clone.remove(), 1200);
+
+    });
+
+}
+
+setup("e1");
+setup("e2");
+setup("e3");
+
+</script>
+
+</body>
+</html>
