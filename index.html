@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>배현우 | Portfolio</title>
+<title>배현우 | Sleep Portfolio</title>
 
 <style>
 
@@ -52,9 +52,9 @@ body::before {
 .hero {
     height: 100vh;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
 }
 
 .hero h1 {
@@ -62,12 +62,6 @@ body::before {
     background: linear-gradient(90deg,#fff,#b0b0ff,#ffb3d9);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-}
-
-.hero .sub {
-    margin-top: 10px;
-    font-size: 1.2rem;
-    opacity: 0.7;
 }
 
 /* =========================================================
@@ -114,61 +108,129 @@ section {
 }
 
 /* =========================================================
-   EMOJI + BED
+   SLEEP SYSTEM
 ========================================================= */
 
 .sleep-zone {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 40px;
+    gap: 30px;
     margin-top: 40px;
-    position: relative;
+}
+
+.sleep-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .emoji {
     font-size: 3rem;
+}
+
+/* 잠자기 버튼 */
+.sleep-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
     cursor: pointer;
-    user-select: none;
+    background: white;
+    color: black;
     transition: 0.3s;
 }
 
-.emoji:hover {
-    transform: scale(1.2);
+.sleep-btn:hover {
+    transform: scale(1.05);
 }
 
+/* 침대 */
 .bed {
     font-size: 4rem;
+    position: relative;
 }
 
+/* 이불 */
+.blanket {
+    position: absolute;
+    width: 120px;
+    height: 60px;
+    background: rgba(120,120,255,0.25);
+    border-radius: 20px;
+    top: -10px;
+    left: -20px;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+/* 흔들림 */
+.shake {
+    animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(-2deg); }
+}
+
+/* 이동 애니메이션 */
 .fly {
     position: fixed;
     font-size: 3rem;
     z-index: 9999;
     pointer-events: none;
-    transition: all 1s ease;
+    transition: all 1.2s cubic-bezier(.2,.8,.2,1);
 }
 
 /* =========================================================
-   FOOTER
+   DARK SYSTEM
 ========================================================= */
 
-footer {
-    text-align: center;
-    padding: 50px;
-    opacity: 0.6;
+.dark {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:black;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+    z-index:1;
 }
 
-/* scroll */
-.hidden {
+/* 몬스터 마시기 버튼 */
+.wake-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background: white;
+    color: black;
+    cursor: pointer;
+    display: none;
+    z-index: 99999;
+}
+
+/* =========================================================
+   SUCCESS
+========================================================= */
+
+.success {
+    position: fixed;
+    top:50%;
+    left:50%;
+    transform: translate(-50%,-50%);
+    background: rgba(0,255,150,0.15);
+    border: 1px solid rgba(0,255,150,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    font-size: 2rem;
     opacity: 0;
-    transform: translateY(40px);
-    transition: 1s;
-}
-
-.show {
-    opacity: 1;
-    transform: translateY(0);
+    transition: 0.4s;
+    z-index: 9999;
 }
 
 </style>
@@ -176,33 +238,23 @@ footer {
 
 <body>
 
-<!-- HERO -->
+<div class="dark" id="dark"></div>
+
+<!-- 이름 -->
 <div class="hero">
     <h1>배현우</h1>
-    <div class="sub">zzzzzz</div>
 </div>
+
+<div class="wake-btn" id="wake">몬스터 마시기</div>
+<div class="success" id="success">🎓 합격! 하버드 입학!</div>
 
 <!-- ABOUT -->
 <section>
 <h2 class="title">About Me</h2>
 
 <div class="grid">
-
-<div class="card hidden">
-<h3>취미</h3>
-<p>낮잠자기</p>
-</div>
-
-<div class="card hidden">
-<h3>성격</h3>
-<p>졸림</p>
-</div>
-
-<div class="card hidden">
-<h3>관심</h3>
-<p>자기</p>
-</div>
-
+<div class="card">취미: 낮잠자기</div>
+<div class="card">관심: 자기</div>
 </div>
 </section>
 
@@ -211,42 +263,44 @@ footer {
 <h2 class="title">Education</h2>
 
 <div class="grid">
-
-<div class="card hidden">
-<h3>초등학교</h3>
-<p>오륜초등학교</p>
-</div>
-
-<div class="card hidden">
-<h3>중학교</h3>
-<p>보성중학교</p>
-</div>
-
-<div class="card hidden">
-<h3>고등학교</h3>
-<p>한영외국어고등학교</p>
-</div>
-
+<div class="card">오륜초등학교</div>
+<div class="card">보성중학교</div>
+<div class="card">한영외국어고등학교</div>
 </div>
 </section>
 
-<!-- SLEEP WORLD -->
+<!-- SLEEP SYSTEM -->
 <section>
 <h2 class="title">Sleep World</h2>
 
 <div class="grid">
-<div class="card hidden">🛏️ 침대</div>
-<div class="card hidden">🌙 밤</div>
-<div class="card hidden">😴 졸림</div>
+<div class="card">🛏️ 침대</div>
+<div class="card">🌙 밤</div>
+<div class="card">😴 졸림</div>
 </div>
 
 <div class="sleep-zone">
 
-<div class="emoji" id="e1">😴</div>
-<div class="emoji" id="e2">😴</div>
-<div class="emoji" id="e3">😴</div>
+<!-- 이모티콘 + 버튼 -->
+<div class="sleep-item">
+<div class="emoji">😴</div>
+<button class="sleep-btn">잠자기</button>
+</div>
 
-<div class="bed" id="bed">🛏️</div>
+<div class="sleep-item">
+<div class="emoji">😴</div>
+<button class="sleep-btn">잠자기</button>
+</div>
+
+<div class="sleep-item">
+<div class="emoji">😴</div>
+<button class="sleep-btn">잠자기</button>
+</div>
+
+<div class="bed" id="bed">
+🛏️
+<div class="blanket" id="blanket"></div>
+</div>
 
 </div>
 
@@ -256,39 +310,46 @@ footer {
 <section>
 <h2 class="title">Goal</h2>
 
-<div class="card hidden">
+<div class="card" id="goal">
 하버드 수석 입학
 </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
 Made with AI & Imagination
 </footer>
 
 <script>
 
-/* scroll animation */
-const obs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-        if(e.isIntersecting){
-            e.target.classList.add("show");
+const dark = document.getElementById("dark");
+const wake = document.getElementById("wake");
+const success = document.getElementById("success");
+const blanket = document.getElementById("blanket");
+const bed = document.getElementById("bed");
+
+let sleepCount = 0;
+
+/* 잠자기 버튼 이벤트 */
+document.querySelectorAll(".sleep-btn").forEach((btn, index)=>{
+
+    btn.addEventListener("click", (e)=>{
+
+        sleepCount++;
+
+        // 어두워짐 (침대 기준)
+        dark.style.opacity = Math.min(sleepCount * 0.25, 1);
+
+        if(sleepCount >= 4){
+            wake.style.display = "block";
         }
-    });
-});
 
-document.querySelectorAll(".hidden").forEach(el=>obs.observe(el));
+        blanket.style.opacity = 1;
+        bed.classList.add("shake");
 
-/* emoji → bed animation */
-function setup(id){
+        const emoji = e.target.previousElementSibling;
+        const rect = emoji.getBoundingClientRect();
 
-    const el = document.getElementById(id);
-
-    el.addEventListener("click", () => {
-
-        const rect = el.getBoundingClientRect();
-
-        const clone = el.cloneNode(true);
+        const clone = emoji.cloneNode(true);
         clone.classList.add("fly");
 
         document.body.appendChild(clone);
@@ -296,24 +357,41 @@ function setup(id){
         clone.style.left = rect.left + "px";
         clone.style.top = rect.top + "px";
 
-        const bed = document.getElementById("bed");
         const bedRect = bed.getBoundingClientRect();
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(()=>{
             clone.style.left = bedRect.left + "px";
             clone.style.top = bedRect.top + "px";
-            clone.style.transform = "scale(1.6)";
+            clone.style.transform = "rotate(25deg) scale(1.8)";
         });
 
-        setTimeout(() => clone.remove(), 1200);
+        setTimeout(()=>clone.remove(),1200);
 
     });
 
-}
+});
 
-setup("e1");
-setup("e2");
-setup("e3");
+/* 몬스터 마시기 (리셋) */
+wake.addEventListener("click", ()=>{
+
+    sleepCount = 0;
+    dark.style.opacity = 0;
+    wake.style.display = "none";
+    blanket.style.opacity = 0;
+    bed.classList.remove("shake");
+
+});
+
+/* 합격 UI */
+document.getElementById("goal").addEventListener("click", ()=>{
+
+    success.style.opacity = 1;
+
+    setTimeout(()=>{
+        success.style.opacity = 0;
+    },3000);
+
+});
 
 </script>
 
